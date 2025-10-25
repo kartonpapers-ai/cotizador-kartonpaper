@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karton Paper - Cotizador Profesional</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); min-height: 100vh; padding: 15px; }
+        .container { max-width: 420px; margin: 0 auto; background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #2c7a2c 0%, #4a9d4a 100%); color: white; padding: 25px 20px; text-align: center; }
+        .header h1 { font-size: 22px; font-weight: 600; margin-bottom: 5px; }
+        .header p { font-size: 13px; opacity: 0.9; }
+        .form-section { padding: 25px 20px; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; color: #333; font-size: 14px; }
+        .form-group select, .form-group input { width: 100%; padding: 12px 15px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 16px; transition: border-color 0.3s; }
+        .form-group select:focus, .form-group input:focus { outline: none; border-color: #4a9d4a; }
+        .add-btn, .reset-btn { width: 100%; padding: 15px; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; margin-bottom: 20px; }
+        .add-btn { background: linear-gradient(135deg, #2c7a2c 0%, #4a9d4a 100%); color: white; }
+        .add-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(74, 157, 74, 0.3); }
+        .reset-btn { background: #dc3545; color: white; }
+        .reset-btn:hover { background: #c82333; transform: translateY(-2px); }
+
+        /* Estilos para el carrito */
+        .cart-section { margin-bottom: 20px; }
+        .cart-title { font-size: 18px; font-weight: 600; color: #333; margin-bottom: 15px; border-bottom: 2px solid #e0e0e0; padding-bottom: 10px; }
+        .cart-item { background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 10px; padding: 15px; margin-bottom: 10px; position: relative; }
+        .cart-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .cart-item-name { font-weight: 600; color: #333; }
+        .cart-item-remove { background: #dc3545; color: white; border: none; border-radius: 50%; width: 24px; height: 24px; cursor: pointer; font-size: 16px; line-height: 24px; text-align: center; }
+        .cart-item-details { font-size: 12px; color: #666; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+        .cart-item-details strong { color: #333; }
+
+        /* Estilos para el resumen y descuento */
+        .summary-section { background: #e8f5e8; padding: 15px; border-radius: 10px; margin-bottom: 20px; border-left: 4px solid #4a9d4a; }
+        .summary-line { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 5px; }
+        .summary-line.total { font-weight: bold; font-size: 16px; color: #2c7a2c; border-top: 1px solid #4a9d4a; padding-top: 10px; margin-top: 10px; }
+        
+        .quote-result { display: none; padding: 20px; background: #f8f9fa; border-radius: 10px; margin-bottom: 20px; }
+        .quote-canvas { width: 100%; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 15px; }
+        .share-btn, .whatsapp-btn { width: 100%; padding: 12px; border: none; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.3s; margin-bottom: 10px; }
+        .share-btn { background: #25D366; color: white; }
+        .share-btn:hover { background: #128C7E; }
+        .whatsapp-btn { background: #128C7E; color: white; }
+        .category-title { font-weight: bold; color: #2c7a2c; background-color: #f0f8f0; padding: 5px 10px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌱 Karton Paper</h1>
+            <p>Cotizador Profesional Multi-Producto</p>
+        </div>
+        <div class="form-section">
+            <div class="form-group">
+                <label for="product">Seleccionar Producto:</label>
+                <select id="product">
+                    <option value="">-- Elija un producto --</option>
+                    <option class="category-title">BOLSAS KRAFT</option>
+                    <option value="P001">P001 - Bolsa Kraft S</option>
+                    <option value="P002">P002 - Bolsa Kraft M</option>
+                    <option value="P003">P003 - Bolsa Kraft L</option>
+                    <option value="P004">P004 - Bolsa Kraft XL</option>
+                    <option class="category-title">BOLSAS BLANCAS</option>
+                    <option value="P005">P005 - Bolsa Blanca S</option>
+                    <option value="P006">P006 - Bolsa Blanca M</option>
+                    <option value="P007">P007 - Bolsa Blanca L</option>
+                    <option value="P008">P008 - Bolsa Blanca XL</option>
+                    <option class="category-title">ENVASES COMPOSTABLES</option>
+                    <option value="P0019">P0019 - Envase Compostable XL</option>
+                    <option value="P0020">P0020 - Envase Compostable L</option>
+                    <option value="P0021">P0021 - Envase Compostable C/SEP</option>
+                    <option class="category-title">DOYPACK</option>
+                    <option value="P0015">P0015 - Doypack S</option>
+                    <option value="P0016">P0016 - Doypack M</option>
+                    <option value="P0017">P0017 - Doypack L</option>
+                    <option value="P0018">P0018 - Doypack XL</option>
+                    <option class="category-title">BOLSAS TNT</option>
+                    <option value="P009">P009 - Bolsa Tnt S</option>
+                    <option value="P0010">P0010 - Bolsa Tnt M</option>
+                    <option value="P0011">P0011 - Bolsa Tnt L</option>
+                    <option value="P0012">P0012 - Bolsa Tnt XL</option>
+                    <option value="P0013">P0013 - Bolsa Tnt sin Manilla L</option>
+                    <option value="P0014">P0014 - Bolsa Tnt sin Manilla XL</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="quantity">Cantidad (unidades):</label>
+                <input type="number" id="quantity" placeholder="Ej: 300" min="1">
+            </div>
+            <button class="add-btn" onclick="addToCart()">➕ Agregar a la Cotización</button>
+            
+            <!-- Carrito de Compras -->
+            <div class="cart-section" id="cartSection" style="display: none;">
+                <h3 class="cart-title">📋 Tu Cotización</h3>
+                <div id="cartItems"></div>
+                
+                <!-- Resumen y Descuento -->
+                <div class="summary-section">
+                    <div class="summary-line"><span>Subtotal:</span><strong id="summarySubtotal">$0</strong></div>
+                    <div class="form-group" style="margin-top: 15px; margin-bottom: 10px;">
+                        <label for="discount">Descuento (%):</label>
+                        <input type="number" id="discount" placeholder="0" min="0" max="100" value="0" oninput="updateSummary()">
+                    </div>
+                    <div class="summary-line" style="color: #dc3545;"><span>Descuento:</span><strong id="summaryDiscount">-$0</strong></div>
+                    <div class="summary-line"><span>Subtotal c/Descuento:</span><strong id="summarySubtotalWithDiscount">$0</strong></div>
+                    <div class="summary-line"><span>IVA (19%):</span><strong id="summaryIva">$0</strong></div>
+                    <div class="summary-line total"><span>TOTAL A PAGAR:</span><strong id="summaryTotal">$0</strong></div>
+                </div>
+
+                <button class="share-btn" onclick="generateFinalQuote()">
+                    <span>📄</span> Generar Cotización Final
+                </button>
+            </div>
+
+            <button class="reset-btn" onclick="resetAll()">🗑️ Limpiar Todo</button>
+            
+            <div class="quote-result" id="quoteResult">
+                <canvas id="quoteCanvas" class="quote-canvas" width="400" height="800"></canvas>
+                <button class="share-btn" onclick="shareQuote()">
+                    <span>📤</span> Compartir Cotización
+                </button>
+                <div id="whatsappButtonContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const LOGO_URL = "https://sfile.chatglm.cn/chatglm4/5c1ba18c-3d99-422d-84db-f8e039e7d736.jpg";
+        const WHATSAPP_NUMBER = "56930332416";
+        const IVA_RATE = 0.19;
+        
+        let cart = []; // Carrito de productos
+
+        const products = {
+            'P001': { name: 'Bolsa Kraft S', imageUrl: "https://sfile.chatglm.cn/chatglm4/4378617f-c1de-4a97-bdee-5e9482c21761.jpg", prices: { 25: 460.61, 50: 323.40, 100: 304.00, 200: 286.79, 300: 276.36, 400: 266.67, 500: 262.07, 1000: 253.33 } },
+            'P002': { name: 'Bolsa Kraft M', imageUrl: "https://sfile.chatglm.cn/chatglm4/5dd12932-c47b-4bce-8c4d-db03f09614b8.jpg", prices: { 25: 572.73, 50: 402.13, 100: 378.00, 200: 356.60, 300: 343.64, 400: 331.58, 500: 325.86, 1000: 315.00 } },
+            'P003': { name: 'Bolsa Kraft L', imageUrl: "https://sfile.chatglm.cn/chatglm4/015533dc-8122-41cf-ac81-5414818046f6.jpg", prices: { 25: 615.15, 50: 431.91, 100: 406.00, 200: 383.02, 300: 369.09, 400: 356.14, 500: 350.00, 1000: 338.33 } },
+            'P004': { name: 'Bolsa Kraft XL', imageUrl: "https://sfile.chatglm.cn/chatglm4/a4e5f479-b5d4-4694-9077-712db51685e2.jpg", prices: { 25: 800.00, 50: 561.70, 100: 528.00, 200: 498.11, 300: 480.00, 400: 463.16, 500: 455.17, 1000: 440.00 } },
+            'P005': { name: 'Bolsa Blanca S', imageUrl: "https://sfile.chatglm.cn/chatglm4/ca194a2b-9003-49e2-b3d1-091a8b35c95b.jpg", prices: { 25: 400.00, 50: 337.78, 100: 323.40, 200: 304.00, 300: 286.79, 400: 276.36, 500: 266.67, 1000: 253.33 } },
+            'P006': { name: 'Bolsa Blanca M', imageUrl: "https://sfile.chatglm.cn/chatglm4/3f169f45-cf9b-4fc4-b6fd-be34c1737961.jpg", prices: { 25: 572.73, 50: 420.00, 100: 402.13, 200: 356.60, 300: 343.64, 400: 331.58, 500: 325.86, 1000: 315.00 } },
+            'P007': { name: 'Bolsa Blanca L', imageUrl: "https://sfile.chatglm.cn/chatglm4/d243ab1f-f630-4e98-bf12-869ad91e6862.jpg", prices: { 25: 615.15, 50: 431.91, 100: 406.00, 200: 383.02, 300: 369.09, 400: 356.14, 500: 350.00, 1000: 338.33 } },
+            'P008': { name: 'Bolsa Blanca XL', imageUrl: "https://sfile.chatglm.cn/chatglm4/f0ef7a19-36b9-4500-8a5d-142eb31be191.jpg", prices: { 25: 800.00, 50: 561.70, 100: 528.00, 200: 498.11, 300: 480.00, 400: 463.16, 500: 455.17, 1000: 440.00 } },
+            'P009': { name: 'Bolsa Tnt S', imageUrl: "https://sfile.chatglm.cn/chatglm4/80f379d9-594d-4579-acf5-16063b601656.jpg", prices: { 25: 830.30, 50: 582.98, 100: 548.00, 200: 516.98, 300: 498.18, 400: 480.70, 500: 472.41, 1000: 456.67 } },
+            'P0010': { name: 'Bolsa Tnt M', imageUrl: "https://sfile.chatglm.cn/chatglm4/af11575b-716b-429a-8bfb-570815bee230.jpg", prices: { 25: 1021.21, 50: 717.02, 100: 674.00, 200: 635.85, 300: 612.73, 400: 591.23, 500: 581.03, 1000: 561.67 } },
+            'P0011': { name: 'Bolsa Tnt L', imageUrl: "https://sfile.chatglm.cn/chatglm4/29c90e27-b0c0-484d-8062-f232da5ac8c5.jpg", prices: { 25: 1021.21, 50: 717.02, 100: 674.00, 200: 635.85, 300: 612.73, 400: 591.23, 500: 581.03, 1000: 561.67 } },
+            'P0015': { name: 'Doypack S', imageUrl: "https://sfile.chatglm.cn/chatglm4/8e229b58-b1ea-4eac-9249-c17518c067ed.jpg", prices: { 25: 315.15, 50: 221.28, 100: 208.00, 200: 196.23, 300: 189.09, 400: 182.46, 500: 179.31, 1000: 173.33 } },
+            'P0016': { name: 'Doypack M', imageUrl: "https://sfile.chatglm.cn/chatglm4/9aafd783-818a-48ae-b8a8-6e05c54425f3.jpg", prices: { 25: 406.06, 50: 285.11, 100: 268.00, 200: 252.83, 300: 243.64, 400: 235.09, 500: 231.03, 1000: 223.33 } },
+            'P0017': { name: 'Doypack L', imageUrl: "https://sfile.chatglm.cn/chatglm4/67b3b041-06fd-420c-8c64-3c0acacc6b5b.jpg", prices: { 25: 496.97, 50: 348.94, 100: 328.00, 200: 309.43, 300: 298.18, 400: 287.72, 500: 282.76, 1000: 273.33 } },
+            'P0018': { name: 'Doypack XL', imageUrl: "https://sfile.chatglm.cn/chatglm4/87777e27-4983-485a-985a-d7690523d184.jpg", prices: { 25: 600.00, 50: 421.28, 100: 396.00, 200: 373.58, 300: 360.00, 400: 347.37, 500: 341.38, 1000: 330.00 } },
+            'P0019': { name: 'Envase Compostable XL', imageUrl: "https://sfile.chatglm.cn/chatglm4/02fd3c93-0907-47d3-b4e7-7379cc37300a.jpg", prices: { 25: 666.67, 50: 468.09, 100: 440.00, 200: 415.09, 300: 400.00, 400: 385.96, 500: 379.31, 1000: 366.67 } },
+            'P0020': { name: 'Envase Compostable L', imageUrl: "https://sfile.chatglm.cn/chatglm4/a79eb466-80c1-4901-aae1-a3abbaa2c0cc.jpg", prices: { 25: 475.76, 50: 334.04, 100: 314.00, 200: 296.23, 300: 285.45, 400: 275.44, 500: 270.69, 1000: 261.67 } },
+            'P0021': { name: 'Envase Compostable C/SEP', imageUrl: "https://sfile.chatglm.cn/chatglm4/16c5f364-349e-4259-9c86-0ed79779cb2f.jpg", prices: { 25: 557.58, 50: 391.49, 100: 368.00, 200: 347.17, 300: 334.55, 400: 322.81, 500: 317.24, 1000: 306.67 } },
+            'P0012': { name: 'Bolsa Tnt XL', imageUrl: "https://via.placeholder.com/300x300/4a9d4a/ffffff?text=TNT+XL", prices: { 25: 1506.06, 50: 1057.45, 100: 994.00, 200: 937.74, 300: 903.64, 400: 871.93, 500: 856.90, 1000: 828.33 } },
+            'P0013': { name: 'Bolsa Tnt sin Manilla L', imageUrl: "https://via.placeholder.com/300x300/4a9d4a/ffffff?text=TNT+L+No+Manilla", prices: { 25: 584.85, 50: 410.64, 100: 386.00, 200: 364.15, 300: 350.91, 400: 338.60, 500: 332.76, 1000: 321.67 } },
+            'P0014': { name: 'Bolsa Tnt sin Manilla XL', imageUrl: "https://via.placeholder.com/300x300/4a9d4a/ffffff?text=TNT+XL+No+Manilla", prices: { 25: 584.85, 50: 410.64, 100: 386.00, 200: 364.15, 300: 350.91, 400: 338.60, 500: 332.76, 1000: 321.67 } }
+        };
+
+        function getUnitPrice(sku, quantity) {
+            const product = products[sku]; if (!product) return 0;
+            const priceLevels = Object.keys(product.prices).map(Number).sort((a, b) => b - a);
+            for (let level of priceLevels) { if (quantity >= level) return product.prices[level]; }
+            const minLevel = Math.min(...priceLevels); return product.prices[minLevel];
+        }
+
+        function addToCart() {
+            const sku = document.getElementById('product').value;
+            const quantity = parseInt(document.getElementById('quantity').value);
+            
+            if (!sku || !quantity || quantity < 1) {
+                alert('Por favor, complete todos los campos correctamente.');
+                return;
+            }
+
+            const product = products[sku];
+            const unitPrice = getUnitPrice(sku, quantity);
+            const subtotal = unitPrice * quantity;
+
+            cart.push({ sku, name: product.name, quantity, unitPrice, subtotal });
+            
+            // Limpiar formulario
+            document.getElementById('product').value = '';
+            document.getElementById('quantity').value = '';
+
+            renderCart();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            renderCart();
+        }
+
+        function renderCart() {
+            const cartSection = document.getElementById('cartSection');
+            const cartItemsDiv = document.getElementById('cartItems');
+
+            if (cart.length === 0) {
+                cartSection.style.display = 'none';
+                return;
+            }
+
+            cartSection.style.display = 'block';
+            cartItemsDiv.innerHTML = '';
+
+            cart.forEach((item, index) => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'cart-item';
+                itemDiv.innerHTML = `
+                    <div class="cart-item-header">
+                        <span class="cart-item-name">${item.name}</span>
+                        <button class="cart-item-remove" onclick="removeFromCart(${index})">×</button>
+                    </div>
+                    <div class="cart-item-details">
+                        <span>Código:</span> <strong>${item.sku}</strong>
+                        <span>Cantidad:</span> <strong>${item.quantity} uds</strong>
+                        <span>Precio Unitario:</span> <strong>$${item.unitPrice.toLocaleString('es-CL')}</strong>
+                        <span>Subtotal:</span> <strong>$${item.subtotal.toLocaleString('es-CL')}</strong>
+                    </div>
+                `;
+                cartItemsDiv.appendChild(itemDiv);
+            });
+
+            updateSummary();
+        }
+
+        function updateSummary() {
+            const discount = parseFloat(document.getElementById('discount').value) || 0;
+            const subtotal = cart.reduce((sum, item) => sum + item.subtotal, 0);
+            const discountAmount = subtotal * (discount / 100);
+            const subtotalWithDiscount = subtotal - discountAmount;
+            const iva = subtotalWithDiscount * IVA_RATE;
+            const total = subtotalWithDiscount + iva;
+
+            document.getElementById('summarySubtotal').textContent = `$${subtotal.toLocaleString('es-CL')}`;
+            document.getElementById('summaryDiscount').textContent = `-$${discountAmount.toLocaleString('es-CL')}`;
+            document.getElementById('summarySubtotalWithDiscount').textContent = `$${subtotalWithDiscount.toLocaleString('es-CL')}`;
+            document.getElementById('summaryIva').textContent = `$${iva.toLocaleString('es-CL')}`;
+            document.getElementById('summaryTotal').textContent = `$${total.toLocaleString('es-CL')}`;
+        }
+
+        function generateFinalQuote() {
+            if (cart.length === 0) {
+                alert('El carrito está vacío. Agrega productos para generar una cotización.');
+                return;
+            }
+            
+            const canvas = document.getElementById('quoteCanvas');
+            const ctx = canvas.getContext('2d');
+            const logoImg = new Image();
+            let imagesLoaded = 0;
+
+            function onImageLoad() {
+                imagesLoaded++;
+                if (imagesLoaded === 1) {
+                    drawQuote();
+                }
+            }
+            
+            logoImg.onload = onImageLoad;
+            logoImg.src = LOGO_URL;
+
+            function drawQuote() {
+                const discount = parseFloat(document.getElementById('discount').value) || 0;
+                const subtotal = cart.reduce((sum, item) => sum + item.subtotal, 0);
+                const discountAmount = subtotal * (discount / 100);
+                const subtotalWithDiscount = subtotal - discountAmount;
+                const iva = subtotalWithDiscount * IVA_RATE;
+                const total = subtotalWithDiscount + iva;
+
+                // Fondo y Header
+                ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+                const gradient = ctx.createLinearGradient(0, 0, canvas.width, 0);
+                gradient.addColorStop(0, '#2c7a2c'); gradient.addColorStop(1, '#4a9d4a');
+                ctx.fillStyle = gradient; ctx.fillRect(0, 0, canvas.width, 140);
+                ctx.drawImage(logoImg, canvas.width / 2 - 40, 10, 80, 80);
+                ctx.fillStyle = '#ffffff'; ctx.font = 'bold 20px Arial'; ctx.textAlign = 'center';
+                ctx.fillText('Karton Paper', canvas.width / 2, 105); ctx.font = '14px Arial'; ctx.fillText('Cotización Oficial', canvas.width / 2, 125);
+
+                // Tabla de Productos
+                ctx.fillStyle = '#333333'; ctx.textAlign = 'left'; ctx.font = 'bold 16px Arial'; ctx.fillText('DETALLE DE PRODUCTOS', 20, 170);
+                ctx.strokeStyle = '#e0e0e0'; ctx.lineWidth = 1; ctx.strokeRect(20, 180, 360, cart.length * 30 + 30);
+                
+                ctx.font = 'bold 11px Arial'; ctx.fillStyle = '#4a9d4a';
+                ctx.fillText('Producto', 25, 195); ctx.fillText('Cant.', 180, 195); ctx.fillText('P.U.', 240, 195); ctx.fillText('Subtotal', 310, 195);
+                
+                ctx.font = '11px Arial'; ctx.fillStyle = '#333';
+                let yPos = 210;
+                cart.forEach(item => {
+                    ctx.fillText(item.name.substring(0, 20), 25, yPos);
+                    ctx.fillText(item.quantity.toString(), 180, yPos);
+                    ctx.fillText(`$${item.unitPrice.toLocaleString('es-CL')}`, 240, yPos);
+                    ctx.fillText(`$${item.subtotal.toLocaleString('es-CL')}`, 310, yPos);
+                    yPos += 25;
+                });
+
+                // Resumen de Costos
+                yPos += 20;
+                ctx.fillStyle = '#f0f0f0'; ctx.fillRect(20, yPos, 360, 150);
+                ctx.fillStyle = '#555555'; ctx.font = '13px Arial';
+                ctx.fillText('Subtotal:', 30, yPos + 25);
+                if (discount > 0) {
+                    ctx.fillText(`Descuento (${discount}%):`, 30, yPos + 50);
+                    ctx.fillText('Subtotal c/Descuento:', 30, yPos + 75);
+                } else {
+                    yPos -= 25; // Ajustar espacio si no hay descuento
+                }
+                ctx.fillText('IVA (19%):', 30, yPos + 100);
+                ctx.font = 'bold 16px Arial'; ctx.fillText('TOTAL A PAGAR:', 30, yPos + 130);
+
+                ctx.textAlign = 'right'; ctx.font = '13px Arial';
+                ctx.fillText(`$${subtotal.toLocaleString('es-CL')}`, 360, yPos + 25);
+                if (discount > 0) {
+                    ctx.fillStyle = '#dc3545'; ctx.fillText(`-$${discountAmount.toLocaleString('es-CL')}`, 360, yPos + 50);
+                    ctx.fillStyle = '#555555'; ctx.fillText(`$${subtotalWithDiscount.toLocaleString('es-CL')}`, 360, yPos + 75);
+                }
+                ctx.fillText(`$${iva.toLocaleString('es-CL')}`, 360, yPos + 100);
+                ctx.font = 'bold 18px Arial'; ctx.fillStyle = '#2c7a2c';
+                ctx.fillText(`$${total.toLocaleString('es-CL')}`, 360, yPos + 130);
+
+                // Footer
+                ctx.fillStyle = '#f0f0f0'; ctx.fillRect(0, canvas.height - 80, canvas.width, 80);
+                ctx.fillStyle = '#666666'; ctx.font = '12px Arial'; ctx.textAlign = 'center';
+                ctx.fillText('Contacto: +56 9 3033 2416', canvas.width / 2, canvas.height - 40);
+                ctx.fillText('www.kartonpaper.cl | Instagram: @kartonpaper.cl', canvas.width / 2, canvas.height - 20);
+            }
+            
+            document.getElementById('quoteResult').style.display = 'block';
+            document.getElementById('whatsappButtonContainer').innerHTML = '';
+        }
+
+        function shareQuote() {
+            const canvas = document.getElementById('quoteCanvas');
+            canvas.toBlob(function(blob) {
+                const file = new File([blob], "cotizacion-kartonpaper.png", { type: "image/png" });
+                if (navigator.share && navigator.canShare({ files: [file] })) {
+                    navigator.share({ files: [file], title: 'Cotización Karton Paper', text: 'Te envío nuestra cotización oficial de productos ecológicos.' }).catch(err => console.log('Error al compartir o usuario canceló:', err));
+                } else {
+                    const url = canvas.toDataURL('image/png'); const link = document.createElement('a'); link.download = 'cotizacion-kartonpaper.png'; link.href = url; link.click();
+                    const container = document.getElementById('whatsappButtonContainer');
+                    container.innerHTML = `<button class="whatsapp-btn" onclick="openWhatsApp()"><span>💬</span> Abrir WhatsApp y Enviar</button><p style="font-size: 12px; color: #666; text-align: center; margin-top: 10px;">Imagen guardada. Toca el botón, adjunta la foto desde tu galería y envía.</p>`;
+                }
+            });
+        }
+
+        function openWhatsApp() {
+            const message = encodeURIComponent("Hola, Jorge. Te envío mi cotización completa. Adjunto la imagen en este mensaje.");
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, '_blank');
+        }
+        
+        function resetAll() {
+            cart = [];
+            document.getElementById('discount').value = 0;
+            renderCart();
+            document.getElementById('quoteResult').style.display = 'none';
+            document.getElementById('whatsappButtonContainer').innerHTML = '';
+        }
+    </script>
+</body>
+</html>
